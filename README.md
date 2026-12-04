@@ -72,7 +72,7 @@ I believe `rating` could be NMAR because users who disliked a recipe may be less
 
 ### Missingness Dependency
 
-I performed permutation tests to determine whether the missingness of `rating` depends on `n_steps` or `main_dish` (whether a recipe is tagged as a main dish). I used the absolute difference in means between groups with missing and present ratings as the test statistic, 1,000 permutations, and a significance level of 0.05.
+I performed permutation tests to determine whether the missingness of `rating` depends on `n_steps` or `main_dish`. For each test, the null hypothesis is that rating missingness is independent of the selected column, and the alternative hypothesis is that it depends on that column. I used the absolute difference in means as the test statistic, 1,000 permutations, and a significance level of 0.05.
 
 For `n_steps`, the p-value was 0.001. I reject the null hypothesis, suggesting that rating missingness depends on the number of steps.
 
@@ -80,7 +80,7 @@ For `main_dish`, the p-value was 0.8312. I fail to reject the null hypothesis be
 
 <iframe src="assets/missingness.html" width="100%" height="500" frameborder="0"></iframe>
 
-The plot compares the average number of steps for recipes with missing and present ratings. These results suggest that recipe complexity may help explain why some ratings are missing.
+Recipes with missing ratings have an average of 11.27 steps compared to 9.93 steps for recipes with present ratings. This suggests that rating missingness depends on `n_steps`, an observed variable that may help explain the missingness.
 
 
 ## Hypothesis Testing
@@ -110,7 +110,7 @@ The response variable is `has_5_reviews`, which is 1 if a recipe has at least fi
 
 I chose F1-score over accuracy because the classes are imbalanced, with only about 14% of recipes having at least five reviews. F1-score accounts for both precision and recall.
 
-At the time of prediction, I would know the cooking time, number of steps, number of ingredients, and submission date. I would not know the number of reviews or average rating, so these are not used as features.
+My time of prediction is when a recipe is first submitted. At that time, I know its cooking time, number of steps, number of ingredients, and submission date. I use the reviews recorded in the dataset to determine the response variable, but I do not use review counts or ratings as features because they are not available at the time of prediction.
 
 
 ## Baseline Model
@@ -129,7 +129,7 @@ I added two features to improve my logistic regression model:
 - `log_minutes`: I applied a log transformation to cooking time because cooking times are right-skewed and contain extreme values. This helps capture differences in cooking time without extreme values having as much influence.
 - `submitted_year`: I extracted the year from the submission date because older recipes have generally had more time to accumulate reviews.
 
-I used GridSearchCV with 3-fold cross-validation to tune `C` and `class_weight`. I tested C values of 0.01, 1, and 100 and class weights of None and balanced. The best parameters were C = 100 and class_weight = balanced.
+I used GridSearchCV with 3-fold cross-validation to select the hyperparameters with the highest mean validation F1-score. I tested C values of 0.01, 1, and 100 to control regularization and class weights of None and balanced to account for class imbalance. The best parameters were C = 100 and class_weight = balanced.
 
 I evaluated the final model using the same training and testing split as the baseline model. The F1-score increased from 0.2425 to 0.2708, an improvement of about 11.7%. Although accuracy decreased slightly, the final model performs better based on my chosen evaluation metric.
 
