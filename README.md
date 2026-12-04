@@ -1,7 +1,4 @@
----
-title: "More Reviews, Better Recipes?"
-permalink: /
----
+
 
 ## Introduction
 
