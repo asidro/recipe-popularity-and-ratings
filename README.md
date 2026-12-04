@@ -1,3 +1,7 @@
+---
+title: "More Reviews, Better Recipes?"
+---
+
 ## Introduction
 
 This project uses recipe and review data from Food.com to answer the question: Do recipes with more reviews tend to have higher average ratings?
