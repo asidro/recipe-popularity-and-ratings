@@ -1,6 +1,7 @@
 ---
 ---
 
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Egyptian+Hieroglyphs&display=swap');
 @import "{{ site.theme }}";
 
 .page-header {
@@ -38,6 +39,10 @@ a {
 
 .main-content table {
     font-size: 0.85rem;
+}
+
+.project-tagline {
+    font-family: "Open Sans", "Noto Sans Egyptian Hieroglyphs", sans-serif;
 }
 
 .main-content table th,
