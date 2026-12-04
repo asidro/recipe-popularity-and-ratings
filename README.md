@@ -53,7 +53,7 @@ Recipes with more reviews tend to have higher average ratings, suggesting a posi
 
 The table shows the mean average rating grouped by review count and ingredient count.
 
-| review_group   |   1-5 |   6-10 |   11+ |
+| Number of Reviews | 1-5 Ingredients | 6-10 Ingredients | 11+ Ingredients |
 |:---------------|------:|-------:|------:|
 | 1              |  4.59 |   4.56 |  4.58 |
 | 2-3            |  4.66 |   4.64 |  4.65 |
