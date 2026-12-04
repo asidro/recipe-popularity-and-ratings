@@ -1,0 +1,37 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+.page-header {
+    background-color: #f9dfe7;
+    background-image: none;
+    color: #80465c;
+}
+
+.project-tagline {
+    color: #99677a;
+    opacity: 1;
+}
+
+.main-content h1,
+.main-content h2,
+.main-content h3,
+.main-content h4 {
+    color: #b56b85;
+}
+
+.btn {
+    color: #80465c;
+    border-color: #c99bac;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn:hover {
+    color: #80465c;
+    background-color: #f3c8d7;
+}
+
+a {
+    color: #b56b85;
+}
